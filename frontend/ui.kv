@@ -1,0 +1,450 @@
+#:import dp kivy.metrics.dp
+
+<NeonCard@MDCard>:
+    md_bg_color: 0.09, 0.09, 0.10, 1
+    elevation: 0
+    radius: [dp(14)]
+    canvas.after:
+        Color:
+            rgba: 0.42, 0.42, 0.46, 1
+        Line:
+            rounded_rectangle: self.x, self.y, self.width, self.height, dp(14)
+            width: dp(1.2)
+
+<LoginScreen>:
+    name: "login"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(24), dp(18)
+        spacing: 0
+        MDBoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(180)
+            spacing: dp(4)
+            Widget:
+            MDLabel:
+                text: "BIENVENIDO"
+                halign: "center"
+                font_style: "H4"
+                bold: True
+                adaptive_height: True
+            MDLabel:
+                text: "CONEXIÓN SEGURA"
+                halign: "center"
+                font_style: "Caption"
+                theme_text_color: "Secondary"
+                adaptive_height: True
+            Widget:
+        Widget:
+            size_hint_y: None
+            height: dp(28)
+        MDBoxLayout:
+            id: login_form
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(170)
+            spacing: dp(4)
+            MDTextField:
+                id: email
+                hint_text: "Correo electrónico"
+                helper_text: "Escribe un correo válido"
+                helper_text_mode: "on_error"
+                icon_right: "email-outline"
+                multiline: False
+                disabled: root.loading
+            MDTextField:
+                id: password
+                hint_text: "Contraseña"
+                icon_right: "lock-outline"
+                password: True
+                multiline: False
+                disabled: root.loading
+                on_text_validate: root.login()
+            MDLabel:
+                text: root.error_message
+                size_hint_y: None
+                height: dp(32)
+                color: app.theme_cls.error_color
+                halign: "center"
+                valign: "middle"
+                text_size: self.size
+        Widget:
+            size_hint_y: None
+            height: dp(32)
+        MDBoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(142)
+            spacing: 0
+            MDRaisedButton:
+                text: "VALIDANDO..." if root.loading else "INICIAR SESIÓN"
+                size_hint_y: None
+                height: dp(48)
+                pos_hint: {"center_x": .5}
+                md_bg_color: 0.24, 0.24, 0.27, 1
+                theme_text_color: "Custom"
+                text_color: 0.94, 0.94, 0.96, 1
+                disabled: root.loading
+                on_release: root.login()
+            Widget:
+                size_hint_y: None
+                height: dp(18)
+            MDRectangleFlatButton:
+                text: "CREAR CUENTA"
+                size_hint_y: None
+                height: dp(48)
+                pos_hint: {"center_x": .5}
+                theme_text_color: "Custom"
+                text_color: 0.86, 0.86, 0.89, 1
+                line_color: 0.46, 0.46, 0.5, 1
+                disabled: root.loading
+                on_release: app.root.current = "register"
+            Widget:
+
+<RegisterScreen>:
+    name: "register"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(24), dp(18)
+        spacing: 0
+        MDBoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(162)
+            spacing: dp(4)
+            Widget:
+            MDLabel:
+                text: "CREAR CUENTA"
+                halign: "center"
+                font_style: "H5"
+                bold: True
+                adaptive_height: True
+            MDLabel:
+                text: "Crea tus credenciales de acceso"
+                halign: "center"
+                theme_text_color: "Secondary"
+                adaptive_height: True
+            Widget:
+        Widget:
+            size_hint_y: None
+            height: dp(20)
+        MDBoxLayout:
+            id: register_form
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(250)
+            spacing: dp(4)
+            MDTextField:
+                id: email
+                hint_text: "Correo electrónico"
+                icon_right: "email-outline"
+                multiline: False
+            MDTextField:
+                id: password
+                hint_text: "Contraseña (mínimo 8 caracteres)"
+                icon_right: "lock-outline"
+                password: True
+                multiline: False
+            MDTextField:
+                id: password_confirmation
+                hint_text: "Confirmar contraseña"
+                icon_right: "lock-check-outline"
+                password: True
+                multiline: False
+                on_text_validate: root.register()
+            MDLabel:
+                text: root.error_message
+                size_hint_y: None
+                height: dp(32)
+                color: app.theme_cls.error_color
+                halign: "center"
+                valign: "middle"
+                text_size: self.size
+        Widget:
+            size_hint_y: None
+            height: dp(24)
+        MDBoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(142)
+            spacing: 0
+            MDRaisedButton:
+                text: "REGISTRARME"
+                size_hint_y: None
+                height: dp(48)
+                pos_hint: {"center_x": .5}
+                md_bg_color: 0.24, 0.24, 0.27, 1
+                theme_text_color: "Custom"
+                text_color: 0.94, 0.94, 0.96, 1
+                disabled: root.loading
+                on_release: root.register()
+            Widget:
+                size_hint_y: None
+                height: dp(18)
+            MDRectangleFlatButton:
+                text: "YA TENGO UNA CUENTA"
+                size_hint_y: None
+                height: dp(48)
+                pos_hint: {"center_x": .5}
+                theme_text_color: "Custom"
+                text_color: 0.86, 0.86, 0.89, 1
+                line_color: 0.46, 0.46, 0.5, 1
+                disabled: root.loading
+                on_release: app.root.current = "login"
+            MDSpinner:
+                active: root.loading
+                opacity: int(root.loading)
+                size_hint: None, None
+                size: dp(28), dp(28)
+                pos_hint: {"center_x": .5}
+            Widget:
+
+<HomeScreen>:
+    name: "home"
+    MDBoxLayout:
+        orientation: "vertical"
+        MDBottomNavigation:
+            id: navigation
+            current: "home_tab"
+            selected_color_background: 0.24, 0.24, 0.27, 1
+            text_color_active: 1, 1, 1, 1
+
+            MDBottomNavigationItem:
+                name: "building"
+                text: "Desarrollo"
+                icon: "code-tags"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: dp(24)
+                    spacing: dp(12)
+                    Widget:
+                    AnchorLayout:
+                        anchor_x: "center"
+                        anchor_y: "center"
+                        size_hint_y: None
+                        height: dp(72)
+                        MDIcon:
+                            icon: "code-braces"
+                            size_hint: None, None
+                            size: dp(72), dp(72)
+                            font_size: dp(64)
+                            halign: "center"
+                            valign: "middle"
+                            text_size: self.size
+                            theme_text_color: "Primary"
+                    MDLabel:
+                        text: "En desarrollo"
+                        size_hint_x: 1
+                        halign: "center"
+                        text_size: self.width, None
+                        font_style: "H5"
+                        adaptive_height: True
+                    MDLabel:
+                        text: "Esta sección se incorporará durante el curso."
+                        size_hint_x: 1
+                        halign: "center"
+                        text_size: self.width, None
+                        theme_text_color: "Secondary"
+                        adaptive_height: True
+                    Widget:
+
+            MDBottomNavigationItem:
+                name: "home_tab"
+                text: "Inicio"
+                icon: "home-outline"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: dp(24)
+                    spacing: dp(12)
+                    Widget:
+                    AnchorLayout:
+                        anchor_x: "center"
+                        anchor_y: "center"
+                        size_hint_y: None
+                        height: dp(68)
+                        MDIcon:
+                            icon: "home-variant-outline"
+                            size_hint: None, None
+                            size: dp(68), dp(68)
+                            font_size: dp(58)
+                            halign: "center"
+                            valign: "middle"
+                            text_size: self.size
+                            theme_text_color: "Primary"
+                    MDLabel:
+                        text: "¡Bienvenido!"
+                        size_hint_x: 1
+                        halign: "center"
+                        text_size: self.width, None
+                        font_style: "H4"
+                        adaptive_height: True
+                    MDLabel:
+                        text: "Nos alegra tenerte aquí. Usa la navegación inferior para explorar la aplicación."
+                        size_hint_x: 1
+                        halign: "center"
+                        text_size: self.width, None
+                        theme_text_color: "Secondary"
+                        adaptive_height: True
+                    Widget:
+
+            MDBottomNavigationItem:
+                name: "profile"
+                text: "Perfil"
+                icon: "account-outline"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: dp(16), dp(10)
+                    spacing: dp(5)
+                    MDLabel:
+                        text: "PERFIL DE USUARIO"
+                        size_hint_y: None
+                        height: dp(24)
+                        halign: "center"
+                        font_style: "Caption"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: 0.82, 0.82, 0.85, 1
+                    Widget:
+                        size_hint_y: None
+                        height: dp(2)
+                    AnchorLayout:
+                        anchor_x: "center"
+                        anchor_y: "center"
+                        size_hint_y: None
+                        height: dp(58)
+                        MDIcon:
+                            icon: "account-circle-outline"
+                            size_hint: None, None
+                            size: dp(58), dp(58)
+                            font_size: dp(54)
+                            halign: "center"
+                            valign: "middle"
+                            text_size: self.size
+                            theme_text_color: "Custom"
+                            text_color: 0.92, 0.92, 0.94, 1
+                    MDLabel:
+                        text: root.user_name
+                        size_hint_x: 1
+                        halign: "center"
+                        text_size: self.width, None
+                        font_style: "H6"
+                        bold: True
+                        adaptive_height: True
+                    MDLabel:
+                        text: root.email
+                        size_hint_x: 1
+                        halign: "center"
+                        text_size: self.width, None
+                        theme_text_color: "Secondary"
+                        adaptive_height: True
+                    MDSpinner:
+                        active: root.loading
+                        opacity: int(root.loading)
+                        color: 0.82, 0.82, 0.85, 1
+                        size_hint: None, None
+                        size: dp(28), dp(28) if root.loading else 0
+                        pos_hint: {"center_x": .5}
+                    MDLabel:
+                        text: root.error_message
+                        size_hint_x: 1
+                        color: 0.82, 0.82, 0.85, 1
+                        halign: "center"
+                        text_size: self.width, None
+                        adaptive_height: True
+                    NeonCard:
+                        orientation: "vertical"
+                        size_hint_x: .96
+                        pos_hint: {"center_x": .5}
+                        padding: dp(12), dp(8)
+                        spacing: dp(3)
+                        adaptive_height: True
+                        MDLabel:
+                            text: "INFORMACIÓN DE LA CUENTA"
+                            size_hint_y: None
+                            height: dp(25)
+                            font_style: "Caption"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: 0.88, 0.88, 0.9, 1
+                        MDBoxLayout:
+                            size_hint_y: None
+                            height: dp(43)
+                            spacing: dp(8)
+                            MDIcon:
+                                icon: "map-marker-radius-outline"
+                                size_hint_x: None
+                                width: dp(32)
+                                halign: "center"
+                                theme_text_color: "Custom"
+                                text_color: 0.78, 0.78, 0.81, 1
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                MDLabel:
+                                    text: "UBICACIÓN"
+                                    font_style: "Caption"
+                                    theme_text_color: "Secondary"
+                                MDLabel:
+                                    text: root.location
+                                    font_style: "Body2"
+                                    bold: True
+                        MDBoxLayout:
+                            size_hint_y: None
+                            height: dp(43)
+                            spacing: dp(8)
+                            MDIcon:
+                                icon: "clock-digital"
+                                size_hint_x: None
+                                width: dp(32)
+                                halign: "center"
+                                theme_text_color: "Custom"
+                                text_color: 0.78, 0.78, 0.81, 1
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                MDLabel:
+                                    text: "TIEMPO LOCAL"
+                                    font_style: "Caption"
+                                    theme_text_color: "Secondary"
+                                MDLabel:
+                                    text: root.local_time
+                                    font_style: "Body2"
+                                    bold: True
+                        MDBoxLayout:
+                            size_hint_y: None
+                            height: dp(43)
+                            spacing: dp(8)
+                            MDIcon:
+                                icon: "web"
+                                size_hint_x: None
+                                width: dp(32)
+                                halign: "center"
+                                theme_text_color: "Custom"
+                                text_color: 0.78, 0.78, 0.81, 1
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                MDLabel:
+                                    text: "ZONA HORARIA"
+                                    font_style: "Caption"
+                                    theme_text_color: "Secondary"
+                                MDLabel:
+                                    text: root.timezone
+                                    font_style: "Body2"
+                                    bold: True
+                    Widget:
+                    MDRectangleFlatButton:
+                        text: "CERRAR SESIÓN"
+                        size_hint_y: None
+                        height: dp(40)
+                        pos_hint: {"center_x": .5}
+                        theme_text_color: "Custom"
+                        text_color: 0.88, 0.88, 0.9, 1
+                        line_color: 0.48, 0.48, 0.52, 1
+                        on_release: app.logout()
+                    Widget:
+                        size_hint_y: None
+                        height: dp(8)
+
+MDScreenManager:
+    LoginScreen:
+    RegisterScreen:
+    HomeScreen:
